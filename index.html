@@ -2,40 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Nasnass 💙</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+    background: linear-gradient(135deg, #14142b, #302b63, #24243e);
+    background-size: 400% 400%;
+    animation: bgMove 10s ease infinite;
     color: white;
     text-align: center;
     min-height: 100vh;
     overflow-x: hidden;
 }
 
+/* animasi background */
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* card */
 .card {
     margin: 100px auto;
-    background: rgba(255,255,255,0.08);
     padding: 30px;
+    width: 330px;
     border-radius: 20px;
-    backdrop-filter: blur(10px);
-    width: 320px;
-    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+    animation: fadeIn 1.5s ease;
 }
 
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* tombol */
 button {
-    margin-top: 15px;
+    margin-top: 12px;
     padding: 10px 20px;
     border: none;
-    border-radius: 10px;
-    background: #ff6ec7;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ff6ec7, #ff3cac);
     color: white;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-.flower {
+button:hover {
+    transform: scale(1.1);
+}
+
+/* bunga & hati */
+.fall {
     position: fixed;
     top: -50px;
     font-size: 20px;
@@ -46,61 +82,66 @@ button {
     to { transform: translateY(110vh); }
 }
 
+/* kucing */
 .cat {
     position: fixed;
     bottom: 10px;
     right: 10px;
-    font-size: 40px;
+    font-size: 45px;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
 }
 </style>
-
 </head>
+
 <body>
 
 <div class="card">
-    <h1>Hey Nasnass 💙</h1>
+    <h1>Hey Nasnass </h1>
+
     <p>
         I know you're tired...<br>
-        but you're doing really great ✨<br><br>
+        but you're doing really great <br><br>
         Jangan terlalu dipaksakan yaa,<br>
-        take your time 💫
+        take your time <br><br>
+        I'm always cheering for you 
     </p>
 
     <button onclick="showMessage()">Click me</button>
     <br>
-    <button onclick="playMusic()">Play Music 🎵</button>
+
+    <!-- tombol lagu -->
+    <button onclick="playSong()">Play Shape of My Heart 🎵</button>
 
     <p id="extra"></p>
 </div>
 
 <div class="cat">🐱</div>
 
-<!-- YOUTUBE MUSIC -->
-<iframe id="yt"
-width="0" height="0"
-src=""
-allow="autoplay">
-</iframe>
-
 <script>
 function showMessage() {
     document.getElementById("extra").innerHTML =
-    "Semangat terus yaa Nasnass 💙 kamu pasti bisa ✨";
+    "Semangat terus yaa Nasnass 💙 kamu pasti bisa selesain semua ini ";
 }
 
-function playMusic() {
-    document.getElementById("yt").src =
-    "https://www.youtube.com/embed/fMLDOTZ_rjE?autoplay=1";
+/* buka lagu di tab baru (pasti jalan) */
+function playSong() {
+    window.open("https://www.youtube.com/watch?v=fMLDOTZ_rjE", "_blank");
 }
 
-/* bunga jatuh */
-for (let i = 0; i < 25; i++) {
-    let flower = document.createElement("div");
-    flower.className = "flower";
-    flower.innerHTML = "🌸";
-    flower.style.left = Math.random() * 100 + "vw";
-    flower.style.animationDuration = (Math.random() * 5 + 5) + "s";
-    document.body.appendChild(flower);
+/* efek bunga + hati */
+const symbols = ["🌸","💖","🌷","💗"];
+for (let i = 0; i < 30; i++) {
+    let el = document.createElement("div");
+    el.className = "fall";
+    el.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(el);
 }
 </script>
 
