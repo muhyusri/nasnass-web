@@ -9,120 +9,92 @@ body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
     background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
-    overflow: hidden;
     color: white;
     text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* CARD */
 .card {
-    position: relative;
-    top: 50%;
-    transform: translateY(-50%);
+    margin: 100px auto;
     background: rgba(255,255,255,0.08);
     padding: 30px;
     border-radius: 20px;
     backdrop-filter: blur(10px);
     width: 320px;
-    margin: auto;
     box-shadow: 0 0 25px rgba(0,0,0,0.4);
-    animation: fadeIn 1.5s ease;
 }
 
-h1 {
-    font-size: 26px;
-}
-
-p {
-    font-size: 15px;
-    opacity: 0.9;
-}
-
-/* BUTTON */
 button {
-    margin-top: 20px;
+    margin-top: 15px;
     padding: 10px 20px;
     border: none;
     border-radius: 10px;
     background: #ff6ec7;
     color: white;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-button:hover {
-    background: #ff3cac;
-}
-
-/* ANIMASI */
-@keyframes fadeIn {
-    from {opacity: 0; transform: translateY(40px);}
-    to {opacity: 1; transform: translateY(-50%);}
-}
-
-/* BUNGA */
 .flower {
-    position: absolute;
+    position: fixed;
     top: -50px;
-    color: pink;
     font-size: 20px;
     animation: fall linear infinite;
 }
 
 @keyframes fall {
-    to {
-        transform: translateY(100vh);
-    }
+    to { transform: translateY(110vh); }
 }
 
-/* KUCING */
 .cat {
-    position: absolute;
+    position: fixed;
     bottom: 10px;
     right: 10px;
     font-size: 40px;
-    animation: float 2s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%,100% {transform: translateY(0);}
-    50% {transform: translateY(-10px);}
 }
 </style>
 
 </head>
 <body>
 
-<!-- Musik -->
-<iframe width="0" height="0"
-src="https://www.youtube.com/embed/l6g0gDrCUi8?autoplay=1&loop=1&playlist=l6g0gDrCUi8"
-frameborder="0" allow="autoplay">
-</iframe>
-
 <div class="card">
     <h1>Hey Nasnass 💙</h1>
     <p>
-        I know you're tired right now...<br>
+        I know you're tired...<br>
         but you're doing really great ✨<br><br>
         Jangan terlalu dipaksakan yaa,<br>
-        take your time...<br><br>
-        I'm always cheering for you 💪
+        take your time 💫
     </p>
 
     <button onclick="showMessage()">Click me</button>
+    <br>
+    <button onclick="playMusic()">Play Music 🎵</button>
+
     <p id="extra"></p>
 </div>
 
 <div class="cat">🐱</div>
 
+<!-- YOUTUBE MUSIC -->
+<iframe id="yt"
+width="0" height="0"
+src=""
+allow="autoplay">
+</iframe>
+
 <script>
 function showMessage() {
     document.getElementById("extra").innerHTML =
-    "Semangat terus yaa Nasnass 💙 kamu pasti bisa selesain semua ini ✨";
+    "Semangat terus yaa Nasnass 💙 kamu pasti bisa ✨";
+}
+
+function playMusic() {
+    document.getElementById("yt").src =
+    "https://www.youtube.com/embed/fMLDOTZ_rjE?autoplay=1";
 }
 
 /* bunga jatuh */
-for (let i = 0; i < 20; i++) {
+for (let i = 0; i < 25; i++) {
     let flower = document.createElement("div");
     flower.className = "flower";
     flower.innerHTML = "🌸";
