@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Nasnass 💙</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* CARD */
+.card {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    width: 320px;
+    margin: auto;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+p {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* BUTTON */
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff6ec7;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff3cac;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(-50%);}
+}
+
+/* BUNGA */
+.flower {
+    position: absolute;
+    top: -50px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* KUCING */
+.cat {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 40px;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+}
+</style>
+
+</head>
+<body>
+
+<!-- Musik -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/l6g0gDrCUi8?autoplay=1&loop=1&playlist=l6g0gDrCUi8"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<div class="card">
+    <h1>Hey Nasnass 💙</h1>
+    <p>
+        I know you're tired right now...<br>
+        but you're doing really great ✨<br><br>
+        Jangan terlalu dipaksakan yaa,<br>
+        take your time...<br><br>
+        I'm always cheering for you 💪
+    </p>
+
+    <button onclick="showMessage()">Click me</button>
+    <p id="extra"></p>
+</div>
+
+<div class="cat">🐱</div>
+
+<script>
+function showMessage() {
+    document.getElementById("extra").innerHTML =
+    "Semangat terus yaa Nasnass 💙 kamu pasti bisa selesain semua ini ✨";
+}
+
+/* bunga jatuh */
+for (let i = 0; i < 20; i++) {
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(flower);
+}
+</script>
+
+</body>
+</html>
